@@ -3,11 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { BrandLink } from "@/components/BrandLink";
-import {
-  PhoneIcon,
-  MenuIcon,
-  CloseIcon,
-} from "@/components/icons";
+import { PhoneIcon, MenuIcon, CloseIcon } from "@/components/icons";
 
 export type NavKey = "home" | "profil" | "leistungen" | "abholung" | "kontakt";
 
@@ -19,11 +15,14 @@ type NavItem = {
 
 const NAV: NavItem[] = [
   { key: "home", label: "Home", href: "/" },
-  { key: "profil", label: "Profil", href: "/profil" },
-  { key: "leistungen", label: "Ankauf", href: "/#leistungen" },
-  { key: "leistungen", label: "Frittieröl", href: "/#leistungen" },
+  { key: "leistungen", label: "Leistungen", href: "/#leistungen" },
   { key: "abholung", label: "Abholung", href: "/#abholung" },
-  { key: "kontakt", label: "Kontakt", href: "/kontakt" },
+  { key: "profil", label: "Geschichte", href: "/profil" },
+];
+
+const MOBILE_NAV: NavItem[] = [
+  ...NAV,
+  { key: "kontakt", label: "Kontakt", href: "/#kontakt" },
 ];
 
 export function SiteHeader({
@@ -79,13 +78,9 @@ export function SiteHeader({
           </nav>
 
           <div className="header-cta">
-            <a className="header-phone" href="tel:+436641011812">
-              <PhoneIcon />
-              +43 664 1011812
-            </a>
-            <a className="btn btn-accent" href="tel:+436641011812">
-              Jetzt anrufen
-            </a>
+            <Link className="btn btn-accent header-contact-btn" href="/#kontakt">
+              Kontakt
+            </Link>
             <button
               type="button"
               className="nav-toggle"
@@ -121,7 +116,7 @@ export function SiteHeader({
             </button>
           </div>
           <nav aria-label="Mobile Navigation">
-            {NAV.map((item, idx) => (
+            {MOBILE_NAV.map((item, idx) => (
               <Link
                 key={`m-${item.key}-${idx}`}
                 href={item.href}

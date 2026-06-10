@@ -1,4 +1,4 @@
-import { ImageSlot } from "@/components/ImageSlot";
+import Image from "next/image";
 import { CheckIcon } from "@/components/icons";
 
 const POINTS = [
@@ -12,7 +12,15 @@ export function EcoSplit() {
     <section className="section paper-2">
       <div className="container split">
         <div className="split-media" data-reveal="1">
-          <ImageSlot label="Foto: Verwertung / Kreislauf / Natur" />
+          <div className="image-frame eco-photo">
+            <Image
+              src="/images/nachhaltig.png"
+              alt="Illustration: Kreislauf von gebrauchtem Speiseöl über Recycling zu grüner Energie"
+              fill
+              sizes="(max-width: 980px) 100vw, 50vw"
+              style={{ objectFit: "contain" }}
+            />
+          </div>
         </div>
         <div className="split-body" data-reveal="2">
           <span className="eyebrow">Nachhaltigkeit</span>

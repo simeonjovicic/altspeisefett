@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ImageSlot } from "@/components/ImageSlot";
+import Image from "next/image";
 import { RecycleMark } from "@/components/RecycleMark";
 import {
   PhoneIcon,
@@ -75,10 +75,16 @@ export function HomeHero() {
             orangeStroke="currentColor"
             strokeWidth={1}
           />
-          <ImageSlot
-            label="Hero-Foto: Abholung / Tankwagen / Gebinde"
-            tag="Bildplatz"
-          />
+          <div className="image-frame hero-photo">
+            <Image
+              src="/images/hero.png"
+              alt="Mitarbeiter trägt ein Altspeisefett-Gebinde zum Lieferwagen vor einem Restaurant"
+              fill
+              priority
+              sizes="(max-width: 980px) 100vw, 45vw"
+              style={{ objectFit: "cover" }}
+            />
+          </div>
           <div className="hero-float">
             <span className="num">35+</span>
             <span className="lbl">Jahre Erfahrung in der Region</span>

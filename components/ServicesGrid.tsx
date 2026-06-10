@@ -19,7 +19,7 @@ const SERVICES: ServiceItem[] = [
     ico: <CoinIcon />,
     title: "Ankauf von Altspeisefett",
     body: "Verwandeln Sie gebrauchtes Speisefett in bares Geld. Wir holen pünktlich ab und verwerten ökologisch — gesetzeskonform und aus einer Hand.",
-    href: "/kontakt",
+    href: "#kontakt",
   },
   {
     ico: <DropletIcon />,
@@ -31,7 +31,7 @@ const SERVICES: ServiceItem[] = [
         Ihre Küche.
       </>
     ),
-    href: "/kontakt",
+    href: "#kontakt",
   },
   {
     ico: <TruckIcon />,
